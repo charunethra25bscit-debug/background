@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Restaurant Menu</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-image: url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.82);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            border-bottom: 2px solid #00d2ff;
+            padding-bottom: 20px;
+        }
+        .logo-area h1 { 
+            margin: 0; 
+            color: #00d2ff; 
+            font-size: 2.8em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+        .logo-area p {
+            margin: 5px 0 0 0;
+            color: #b0bec5;
+            font-style: italic;
+            font-size: 1em;
+        }
+        .cart-badge {
+            background: linear-gradient(135deg, #00d2ff, #0066ff);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4);
+            font-size: 1.05em;
+        }
+        .category-title {
+            max-width: 1200px;
+            margin: 50px auto 25px auto;
+            color: #00d2ff;
+            border-left: 5px solid #0066ff;
+            padding-left: 15px;
+            font-size: 2em;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .menu-card {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d2ff;
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .card-body h3 { 
+            margin-top: 0; 
+            color: #ffffff; 
+            font-size: 1.4em; 
+            margin-bottom: 10px;
+        }
+        .card-body p { 
+            color: #checef; 
+            font-size: 0.95em; 
+            line-height: 1.5; 
+            margin: 0;
+        }
+        .price { 
+            font-size: 1.4em; 
+            color: #00ffcc; 
+            font-weight: 700; 
+            margin: 20px 0 15px 0; 
+        }
+        button {
+            background: transparent;
+            color: #00d2ff;
+            border: 2px solid #00d2ff;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        button:hover { 
+            background-color: #00d2ff; 
+            color: #000000;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <header>
+        <div class="logo-area">
+            <h1>Infinity</h1>
+            <p>Flavor without boundaries</p>
+        </div>
+        <div class="cart-badge">Cart: <span id="cart-count">0</span> items</div>
+    </header>
+
+    <!-- Category 1: Appetizers -->
+    <div class="category-title">Appetizers & Starters</div>
+    <div class="menu-container">
+        <!-- Dish 1 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Crispy Spring Rolls</h3>
+                <p>Golden fried wrappers stuffed with seasoned shredded vegetables and glass noodles.</p>
+            </div>
+            <div>
+                <div class="price">₹189</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 2 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Peri Peri Paneer Tikka</h3>
+                <p>Spiced cottage cheese cubes marinated in fiery peri-peri sauce and grilled to perfection.</p>
+            </div>
+            <div>
+                <div class="price">₹269</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 3 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Garlic Parmesan Wings</h3>
+                <p>Crispy chicken wings tossed in rich buttery garlic sauce and real parmesan cheese.</p>
+            </div>
+            <div>
+                <div class="price">₹299</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 4 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Stuffed Mushroom Caps</h3>
+                <p>Plump mushroom caps baked with garlic, cream cheese, herbs, and breadcrumbs.</p>
+            </div>
+            <div>
+                <div class="price">₹249</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category 2: Main Course -->
+    <div class="category-title">Signature Mains</div>
+    <div class="menu-container">
+        <!-- Dish 5 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Infinity Special Sizzler</h3>
+                <p>An exotic assortment of grilled exotic vegetables, rice, fries, and our secret house glaze.</p>
+            </div>
+            <div>
+                <div class="price">₹449</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 6 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Smoked Butter Chicken</h3>
+                <p>Tender clay-oven cooked chicken in an ultra-smooth, charcoal-infused tomato cream gravy.</p>
+            </div>
+            <div>
+                <div class="price">₹389</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 7 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Truffle Mushroom Risotto</h3>
+                <p>Creamy Italian arborio rice simmered with wild mushrooms and premium black truffle oil.</p>
+            </div>
+            <div>
+                <div class="price">₹419</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 8 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Paneer Lababdar</h3>
+                <p>Soft cottage cheese cubes cooked in a rich, spicy, and slightly sweet onion-tomato gravy.</p>
+            </div>
+            <div>
+                <div class="price">₹349</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 9 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Slow-Cooked Dal Makhani</h3>
+                <p>Black lentils simmered overnight with tomatoes, butter, and cream for ultimate richness.</p>
+            </div>
+            <div>
+                <div class="price">₹299</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category 3: Breads & Sides -->
+    <div class="category-title">Breads & Sides</div>
+    <div class="menu-container">
+        <!-- Dish 10 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Butter Garlic Naan</h3>
+                <p>Traditional leavened flatbread brushed generously with fresh garlic and melted butter.</p>
+            </div>
+            <div>
+                <div class="price">₹80</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 11 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Jeera Rice</h3>
+                <p>Aromatic basmati rice tempered with cumin seeds and fresh coriander leaves.</p>
+            </div>
+            <div>
+                <div class="price">₹149</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Dish 12 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Peri Peri French Fries</h3>
+                <p>Crispy golden crinkle-cut potato fries tossed in spicy peri-peri seasoning dust.</p>
+            </div>
+            <div>
+                <div class="price">₹129</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category 4: Desserts & Drinks -->
+    <div class="category-title">Sweet Finales & Drinks</div>
+    <div class="menu-container">
+        <!-- Dish 13 -->
+        <div class="menu-card">
+            <div class="card-body">
+                <h3>Sizzling Brownie</h3>
