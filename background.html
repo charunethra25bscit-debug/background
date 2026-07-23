@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            border-bottom: 2px solid #ff9800;
+            padding-bottom: 15px;
+        }
+        h1 { margin: 0; color: #ff9800; }
+        .cart-badge {
+            background-color: #ff9800;
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .menu-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        .menu-card h3 { margin-top: 0; color: #ffc107; }
+        .price { font-size: 1.2em; color: #8bc34a; font-weight: bold; margin: 10px 0; }
+        button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            width: 100%;
+        }
+        button:hover { background-color: #e68a00; }
+    </style>
+</head>
+<body>
+<div class="overlay">
+    <header>
+        <h1>Tasty Bites Menu</h1>
+        <div class="cart-badge">Cart: <span id="cart-count">0</span> items</div>
+    </header>
+
+    <div class="menu-container">
+        <div class="menu-card">
+            <h3>Margherita Pizza</h3>
+            <p>Fresh tomatoes, mozzarella cheese, and basil.</p>
+            <div class="price">₹299</div>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-card">
+            <h3>Veg Burger</h3>
+            <p>Crispy veggie patty with lettuce and special sauce.</p>
+            <div class="price">₹149</div>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-card">
+            <h3>White Sauce Pasta</h3>
+            <p>Penne pasta tossed in rich and creamy garlic sauce.</p>
+            <div class="price">₹219</div>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cartCount = 0;
+    function addToCart() {
+        cartCount++;
+        document.getElementById('cart-count').innerText = cartCount;
+    }
+</script>
+</body>
+</html>
